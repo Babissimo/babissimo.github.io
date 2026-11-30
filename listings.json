@@ -1,13 +1,12 @@
 [
   {
-    "listing": "/blog/index.html",
-    "items": [
-      "/blog/posts/publish-test/index.html",
-      "/blog/posts/welcome/index.html"
-    ]
-  },
-  {
     "listing": "/projects/index.html",
     "items": []
+  },
+  {
+    "listing": "/blog/index.html",
+    "items": [
+      "/blog/posts/welcome/index.html"
+    ]
   }
 ]
