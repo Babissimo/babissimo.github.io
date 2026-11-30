@@ -4,21 +4,13 @@ The Quarto source for [babissimo.net](https://babissimo.net). Every push to `mai
 
 ## Writing from Obsidian
 
-The repository root opens as an Obsidian vault, and the [Obsidian Git](https://github.com/Vinzent03/obsidian-git) plugin commits and pushes from it, so a post can be written and published from a laptop or a phone.
+Posts are written in Al's Obsidian notes, and `blog/posts/` here is the notes' `blog/posts/`. babapi, the home server, keeps a clone whose `blog/posts/` is that folder, and commits and pushes whatever changes in it, as `babapi`, straight to `main` (the homeserver repository's README, §Blog). It also pulls changes made here into the notes, so a post can be edited in a PR too; while one is edited both here and in the notes, babapi stops and says so in the notes. Drafts stay in the notes' `blog/_drafts/` and never reach this repository. `Blog guide.md` beside them in the notes is the writer's guide.
 
-### Setting up a device
+### A post
 
-1. Install the Obsidian Git community plugin. On a laptop, open a clone of this repository as a vault. On a phone, create an empty vault (not in iCloud), give the plugin your GitHub username and a fine-grained token limited to this repository with *Contents: Read and write*, then run **Git: Clone an existing remote repo** with `https://github.com/Babissimo/babissimo.github.io.git`. When it asks, say the repository has no `.obsidian` directory (see below).
-2. Under *Settings → Files and links*, set **Default location for new attachments** to *Same folder as current file*, so a post's images stay with it. Links work in either format; with **Use [[Wikilinks]]** off, also set **New link format** to *Relative path to file*, the only Markdown links Quarto resolves.
-3. Enable the core **Templates** plugin and set its folder to `_templates`.
+A post is a folder named for its URL, holding one note, named as Obsidian likes, and its images: `why-i-created-a-website/Why I created a website.md`, with the images in `attachments/` beside it, is published at `/blog/posts/why-i-created-a-website/` by `blog/posts/_metadata.yml`. Renaming the folder moves the post and breaks links to it. `tools/check-posts.py` runs before every render, and on babapi before it commits, and stops when a folder holds two pages, a page sits directly in `blog/posts/`, or a folder isn't named in lowercase letters, digits and hyphens.
 
-`.obsidian/` is gitignored, so each device keeps its own settings.
-
-### Writing a post
-
-A post is a folder holding a note of the same name and its images, such as `my-post/my-post.md`, so every note's name is unique in Obsidian. Keep other notes out of post folders: the build stops if one holds two. Start it in `blog/_drafts/`, which Quarto never builds, and fill in the front matter with **Templates: Insert template**, choosing `post`. To publish, move the folder to `blog/posts/`; it goes live at `/blog/posts/my-post/` on the next push. The slug is the URL, so renaming a published post means renaming both folder and note, and breaks links to it from elsewhere. With **Automatically update internal links** on (*Settings → Files and links*), Obsidian rewrites links to the post as it moves.
-
-`draft: true` in the front matter also keeps a post in `blog/posts/` off the site: Quarto renders it as an empty page and leaves it out of the listing, feed and search.
+`draft: true` in the front matter keeps a post in `blog/posts/` off the site: Quarto renders it as an empty page and leaves it out of the listing, feed and search.
 
 ### What carries over
 
@@ -33,4 +25,4 @@ A post is a folder holding a note of the same name and its images, such as `my-p
 | `![[image.png]]`, sized with `\|200` | images; an embedded note becomes a link to it |
 | ` ```mermaid ` blocks | diagrams in the site's colours |
 
-The repository is public: drafts and comments stay off the site but can be read on GitHub.
+The repository is public: `%%comments%%` stay off the site but can be read on GitHub.

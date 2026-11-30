@@ -266,8 +266,8 @@ local function mermaid(block)
 end
 
 -- Every file in the project, by project-relative path, built on the first
--- wikilink. Top-level `_` directories are Quarto's own (`_site`, `_freeze`) or
--- templates; a nested one, such as `blog/_drafts`, holds unpublished pages.
+-- wikilink. Top-level `_` directories are Quarto's own (`_site`, `_freeze`);
+-- a nested one holds pages Quarto doesn't publish.
 local files
 
 local function index_files()
