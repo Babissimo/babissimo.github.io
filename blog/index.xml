@@ -10,7 +10,24 @@
 <atom:link href="https://babissimo.net/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>A blog built with Quarto</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Tue, 04 Nov 2025 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Publish test</title>
+  <link>https://babissimo.net/blog/posts/publish-test/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Written on the phone.</p>
+
+
+
+ ]]></description>
+  <guid>https://babissimo.net/blog/posts/publish-test/</guid>
+  <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Hello World</title>
   <link>https://babissimo.net/blog/posts/welcome/</link>
