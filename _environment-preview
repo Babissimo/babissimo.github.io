@@ -1,0 +1,2 @@
+# The preview links the blog from the rest of the site, whatever _environment says.
+BLOG_LINKS=true

@@ -352,8 +352,14 @@ end
 
 -- Quarto publishes nothing under a `_` directory, and a `draft: true` page as
 -- an empty one, so a link to either prints as text until the page goes live.
+-- The preview profile (_quarto-preview.yml) shows drafts, so links to them work.
+local preview = false
+for _, profile in ipairs(quarto.project.profile or {}) do
+  if profile == "preview" then preview = true end
+end
+
 local function is_live(path)
-  return not ("/" .. path):find("/_", 1, true) and front_matter(path).draft ~= true
+  return not ("/" .. path):find("/_", 1, true) and (preview or front_matter(path).draft ~= true)
 end
 
 -- A page's title, else its file name (its folder's, for an `index`).

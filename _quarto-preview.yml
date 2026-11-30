@@ -1,0 +1,5 @@
+# The preview babapi serves to Al's devices (README.md): `quarto render
+# --profile preview` shows posts marked `draft: true` as if they were live.
+website:
+  title: "Babissimo (preview)"
+  draft-mode: visible
