@@ -24,5 +24,6 @@ A post is a folder named for its URL, holding one note, named as Obsidian likes,
 | `[[wikilinks]]`, with aliases and `#headings` | links to the page, showing its title when there is no alias; one to nothing, or to a draft, is plain text |
 | `![[image.png]]`, sized with `\|200` | images; an embedded note becomes a link to it |
 | ` ```mermaid ` blocks | diagrams in the site's colours |
+| `image: "[[cover.jpg]]"` in the front matter | the picture shown when the post is shared, resolved like `![[embeds]]`; one that finds no file fails the render. Quarto reads `image:` before filters run, so `tools/front-matter-images.py` fixes it after the render |
 
 The repository is public: `%%comments%%` stay off the site but can be read on GitHub.

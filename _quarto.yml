@@ -3,6 +3,7 @@ project:
   pre-render:
     - python3 tools/check-posts.py
   post-render:
+    - python3 tools/front-matter-images.py
     - python3 tools/clean-urls.py
     - python3 tools/unlink-blog.py
   resources:
