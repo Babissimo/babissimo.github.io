@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Give a post with no `description:` its opening paragraph as one.
+"""Make each page's share card carry its own description.
 
-The description is what a shared link and a search result show under the
-title; on the post page itself custom.scss hides it, as the opening paragraph
-already introduces the post. Without one, Quarto gives a post the site's own
-description, so this puts the first paragraph of the post's text, as plain
-text and cut to about 200 characters, in its description, og:description and
-twitter:description instead.
+`website: open-graph: description:` in _quarto.yml gives every page the site's
+description in og:description, which shared links show under the title, and
+Quarto puts it there even on a page with a `description:` of its own. This
+gives such a page its own description back, in og:description and
+twitter:description, and leaves the site's on pages with none.
+
+A post with no `description:` gets its opening paragraph instead, as plain
+text cut to about 200 characters, in its description too: that is what
+search results show. On the post page itself custom.scss hides the
+description, as the opening paragraph already introduces the post.
 
 A filter cannot do this: Quarto writes og:description from the front matter
 before filters run. Wired up via `post-render` in _quarto.yml.
@@ -23,6 +27,7 @@ LIMIT = 200
 
 POST = re.compile(r'<body\b[^>]*\bclass="[^"]*\bpost\b')
 GIVEN = re.compile(r'<div class="description">')
+OWN = re.compile(r'<meta name="description" content="([^"]*)"')
 META = re.compile(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*(")')
 HEAD_END = "</head>"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -89,7 +94,7 @@ def shorten(text: str) -> str:
 
 def main() -> int:
     if not SITE.is_dir():
-        print(f"post-descriptions: no {SITE}, nothing to do", file=sys.stderr)
+        print(f"share-descriptions: no {SITE}, nothing to do", file=sys.stderr)
         return 0
 
     changed = 0
@@ -97,19 +102,24 @@ def main() -> int:
         if "site_libs" in path.parts:
             continue
         page = path.read_text(encoding="utf-8")
-        if not POST.search(page) or GIVEN.search(page):
+        own = OWN.search(page)
+        if POST.search(page) and not GIVEN.search(page):
+            text = opening(page)
+            if not text:
+                continue  # a draft outside the preview renders empty
+            value = html.escape(shorten(text), quote=True)
+        elif own:
+            value = own.group(1)  # already escaped as an attribute
+        else:
             continue
-        text = opening(page)
-        if not text:
-            continue  # a draft outside the preview renders empty
-        value = html.escape(shorten(text), quote=True)
-        page, n = META.subn(lambda m: m.group(1) + value + m.group(2), page)
-        if 'name="description"' not in page:
-            page = page.replace(HEAD_END, f'<meta name="description" content="{value}">\n{HEAD_END}', 1)
-        path.write_text(page, encoding="utf-8")
-        changed += 1
+        updated = META.sub(lambda m: m.group(1) + value + m.group(2), page)
+        if not own:
+            updated = updated.replace(HEAD_END, f'<meta name="description" content="{value}">\n{HEAD_END}', 1)
+        if updated != page:
+            path.write_text(updated, encoding="utf-8")
+            changed += 1
 
-    print(f"post-descriptions: described {changed} post(s) by their opening paragraph")
+    print(f"share-descriptions: rewrote {changed} page(s)")
     return 0
 
 

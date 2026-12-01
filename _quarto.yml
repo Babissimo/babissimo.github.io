@@ -4,7 +4,7 @@ project:
     - python3 tools/check-posts.py
   post-render:
     - python3 tools/front-matter-images.py
-    - python3 tools/post-descriptions.py
+    - python3 tools/share-descriptions.py
     - python3 tools/clean-urls.py
     - python3 tools/unlink-blog.py
   resources:
@@ -20,7 +20,11 @@ project:
     - "!docs/**"
 
 website:
-  description: "A blog built with Quarto"
+  # What a shared link shows under the title of a page with no description of
+  # its own; tools/share-descriptions.py keeps a page's own one in its place.
+  open-graph:
+    description: "A blog on this and that by someone or other"
+  description: "A blog on this and that by someone or other"
   site-url: https://babissimo.net
   title: "Babissimo"
   favicon: assets/anchor.svg
@@ -68,7 +72,6 @@ format:
     theme:
       light: [brand, custom.scss]
       dark: [brand, custom.scss, custom-dark.scss]
-open-graph: true
 
 
 

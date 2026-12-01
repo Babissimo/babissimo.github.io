@@ -231,7 +231,7 @@ h2 {
 }
 
 // A post's description is for shared links and search results
-// (tools/post-descriptions.py); on the page, the opening paragraph does its job.
+// (tools/share-descriptions.py); on the page, the opening paragraph does its job.
 body.post #title-block-header .description { display: none; }
 
 // A post's `image:`, shown under the title block (tools/cover-image.lua).
