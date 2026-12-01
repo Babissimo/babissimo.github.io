@@ -230,6 +230,13 @@ h2 {
   font-size: 1.02rem;
 }
 
+// A post's description is for shared links and search results
+// (tools/post-descriptions.py); on the page, the opening paragraph does its job.
+body.post #title-block-header .description { display: none; }
+
+// A post's `image:`, shown under the title block (tools/cover-image.lua).
+img.cover-image { display: block; width: 100%; margin: 0 0 0.5rem; }
+
 // ---------------------------------------------------------------------------
 // Links, code, rules
 // ---------------------------------------------------------------------------

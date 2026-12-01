@@ -4,6 +4,7 @@ project:
     - python3 tools/check-posts.py
   post-render:
     - python3 tools/front-matter-images.py
+    - python3 tools/post-descriptions.py
     - python3 tools/clean-urls.py
     - python3 tools/unlink-blog.py
   resources:
@@ -48,6 +49,8 @@ website:
 # Posts are written in Obsidian (see README.md). pre-ast so the callouts it
 # builds are parsed like hand-written ones.
 filters:
+  - path: tools/cover-image.lua
+    at: pre-ast
   - path: tools/obsidian.lua
     at: pre-ast
 format:

@@ -4,6 +4,9 @@
 # (see https://quarto.org/docs/projects/code-execution.html#freeze)
 freeze: true
 
+# Shows a post's image: at its top (tools/cover-image.lua)
+cover-image: true
+
 # Scopes the end-of-post anchor to posts only (see custom.scss)
 body-classes: post
 
