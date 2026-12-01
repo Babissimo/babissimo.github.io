@@ -28,6 +28,6 @@ A post is a folder named for its URL, holding one note, named as Obsidian likes,
 
 ### The title block
 
-A post's `image:` is also its cover, shown under the title block by `tools/cover-image.lua`; `image-alt:` describes it, and `cover-image: false` leaves it out. Its `description:` is what shared links and search results show, and is hidden on the page, where the opening paragraph does that job; without one, `tools/post-descriptions.py` uses the opening paragraph, cut to about 200 characters. `subtitle:` is an optional tagline under the title, on the page alone. An empty `subtitle:` or `description:` fails the render, so leave the line out instead.
+A post's `image:` is also its cover, shown under the title block by `tools/cover-image.lua`; `image-alt:` describes it, and `cover-image: false` leaves it out. Its `description:` is what shared links and search results show, and is hidden on the page, where the opening paragraph does that job; without one, `tools/share-descriptions.py` uses the opening paragraph, cut to about 200 characters. A page that isn't a post and has no description of its own shares with the site's, `website: open-graph: description:` in `_quarto.yml`. `subtitle:` is an optional tagline under the title, on the page alone. An empty `subtitle:` or `description:` fails the render, so leave the line out instead.
 
 The repository is public: `%%comments%%` stay off the site but can be read on GitHub.
