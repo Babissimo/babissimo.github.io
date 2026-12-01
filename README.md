@@ -26,4 +26,8 @@ A post is a folder named for its URL, holding one note, named as Obsidian likes,
 | ` ```mermaid ` blocks | diagrams in the site's colours |
 | `image: "[[cover.jpg]]"` in the front matter | the picture shown when the post is shared, resolved like `![[embeds]]`; one that finds no file fails the render. Quarto reads `image:` before filters run, so `tools/front-matter-images.py` fixes it after the render |
 
+### The title block
+
+A post's `image:` is also its cover, shown under the title block by `tools/cover-image.lua`; `image-alt:` describes it, and `cover-image: false` leaves it out. Its `description:` is what shared links and search results show, and is hidden on the page, where the opening paragraph does that job; without one, `tools/post-descriptions.py` uses the opening paragraph, cut to about 200 characters. `subtitle:` is an optional tagline under the title, on the page alone. An empty `subtitle:` or `description:` fails the render, so leave the line out instead.
+
 The repository is public: `%%comments%%` stay off the site but can be read on GitHub.
