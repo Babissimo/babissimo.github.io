@@ -5,8 +5,6 @@
   },
   {
     "listing": "/blog/index.html",
-    "items": [
-      "/blog/posts/welcome/index.html"
-    ]
+    "items": []
   }
 ]
