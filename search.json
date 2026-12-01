@@ -1,17 +1,45 @@
 [
   {
-    "objectID": "projects/index.html",
-    "href": "projects/index.html",
-    "title": "Projects",
+    "objectID": "blog/posts/hello-world/index.html",
+    "href": "blog/posts/hello-world/index.html",
+    "title": "Hello World",
     "section": "",
-    "text": "All\n\n\nData\n\n\nLearning\n\n\nPlay\n\n\nTools\n\n\n\n\n\nTimeywimey↗Tools\n\n\nWatch a video sliced through time at an angle\n\n\n\n\nStrandbeest Simulator↗Learning\n\n\nTheo Jansen’s walking machines, evolved in the browser\n\n\n\n\nRatchet↗Tools\n\n\nFreeAgent timers from the Mac menu bar\n\n\n\n\nTherapy Search↗Tools\n\n\nAn unofficial, simpler front end for the UKCP therapist directory\n\n\n\n\nTrials Trophies↗Data\n\n\nThe results of some vintage car trials\n\n\n\n\nTorus Chess↗Play\n\n\nChess on a doughnut\n\n\n\n\nWorld Happiness Visualisation↗Data\n\n\nAn interactive visualisation of World Happiness Report.\n\n\n\n\nNo matching items"
+    "text": "Writing online is something I’ve fancied having a crack at for a long old while. I’ve found the motivation now, thanks to reading Sourish’s blog post about why he made a site. Something between the chill nature of his post and the meta matter of George Orwell’s Why I Write seemed a natural place to start."
   },
   {
-    "objectID": "blog/index.html",
-    "href": "blog/index.html",
-    "title": "Blog",
+    "objectID": "blog/posts/hello-world/index.html#why-i-like-writing",
+    "href": "blog/posts/hello-world/index.html#why-i-like-writing",
+    "title": "Hello World",
+    "section": "why i like writing",
+    "text": "why i like writing\nWriting is a tool for thought. To distil it, extend it, share it, (bop it,) explore it and challenge it. Not quite as Orwell put it, it’s a joy in and of itself, it feeds the ego, it helps one remember and it’s a force for change.\nBack when I was applying to university a friend pointed me toward this essay on how to write essays. One evening we both got obscenely intoxicated and he got himself in a pickle. I thought of this essay and the value of the pen as an extension of the mind. I kept track of my thoughts with my notes app and in doing so was able to help said friend out. It struck me that, sober, I could also think much further with a pen. I also just want to get up my creation-consumption ratio so I am more of an active thinker."
+  },
+  {
+    "objectID": "blog/posts/hello-world/index.html#why-i-got-a-site",
+    "href": "blog/posts/hello-world/index.html#why-i-got-a-site",
+    "title": "Hello World",
+    "section": "why i got a site",
+    "text": "why i got a site\nI’ve heard the British Dream is owning a piece of land. That’s rather spenny in this day and age so I’ve opted for e-real-estate. Ignoring that I’m renting my domain, the web will do for now. It gives me greater control over my internet presence - a permanent address for me so I have portability and don’t have to worry about being stuck with a shite host.\nThis site is a piece of me. Something demonstrating my character. Having it to point to for others to grok me comes in handy. I hope that it will act as a serendipity engine, helping me meet new lovely folks with shared interests.\nThe blog’s name, Babissimo, is a name bestowed upon me by my father. .com and .net are the two TLDs with regulated prices and .com was taken so that settled that. The old school cyber vibes of .net have really grown on me. I’m out here surfing the net, exploring the information superhighway."
+  },
+  {
+    "objectID": "blog/posts/hello-world/index.html#how-the-sausage-is-made",
+    "href": "blog/posts/hello-world/index.html#how-the-sausage-is-made",
+    "title": "Hello World",
+    "section": "how the sausage is made",
+    "text": "how the sausage is made\nI wanted a blog set-up that is a pleasure, convenient and free. This is what I landed on. I have a drafts folder and posts folder in Obsidian. They sync with my homeserver. On a timer, changes there update a staging version of the blog and the production version too which are both built with git and Quarto. I vibed the whole thing together based on tools that seem to give good structure.\nflowchart TB\n    devices[\"My devices with Obsidian\"]\n    pi[\"Homeserver\"]\n    github[\"GitHub\"]\n    site([\"babissimo.net\"])\n\n    devices &lt;--&gt;|\"Syncthing\"| pi\n    pi -.-&gt;|\"private preview of drafts\"| devices\n    pi --&gt;|\"finished posts, by git\"| github\n    github --&gt;|\"Quarto builds the site\"| site"
+  },
+  {
+    "objectID": "blog/posts/hello-world/index.html#what-i-might-write",
+    "href": "blog/posts/hello-world/index.html#what-i-might-write",
+    "title": "Hello World",
+    "section": "what i might write",
+    "text": "what i might write\nI’m thinking on tech, maths, AI, life, nature, fiction, food, media and daft anecdotes. Thank you for checking this out. I hope it has given you a little insight into me and into this place. Feel free to reach out. :)\nAlex, Certified Human"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "\n  \n    \n    \n      \n    \n    BABISSIMO\n  \n",
     "section": "",
-    "text": "No matching items"
+    "text": "BABISSIMO"
   },
   {
     "objectID": "about/index.html",
@@ -21,10 +49,17 @@
     "text": "N\n    \n    \n    \n      \n      \n      \n        \n        \n        \n        \n        \n      \n      \n      \n      \n      \n      \n    \n    \n      \n      \n      \n      \n      \n    \n    \n      \n      \n        \n        \n        \n        \n      \n    \n    \n    \n    \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n    \n    \n      \n      \n      \n      \n      \n      \n      \n      \n      \n    \n    \n    \n    \n    \n      \n      \n      \n      \n      \n      \n      \n      \n    \n    \n    \n    \n      \n      \n      \n      \n      \n      \n      \n      \n    \n    \n    \n    \n      \n      \n      \n      \n      \n      \n      \n      \n    \n    \n      \n      \n    \n    \n      \n      \n    \n    \n      \n      \n    \n    \n    \n      \n      \n      \n      \n      \n      \n      \n    \n    \n    \n    \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n    \n    \n      \n      \n      \n      \n      \n      \n      \n    \n    \n      \n      \n      \n      \n    \n    \n    π\n    ∑\n    √2\n    ∫\n    ∞\n    eiπ = −1\n    \n      \n      \n      \n    \n    \n    \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n    \n    \n    \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n        \n        \n        \n      \n    \n    \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n    \n    \n    \n    \n      \n      \n      \n      \n      \n    \n    \n    \n    \n    \n    \n    \n    \n  \n  \n  \n  \n  \n  \n    \n    \n    \n    \n    \n    \n    \n    ’17\n    ’18\n    ’19\n    ’20\n    ’21\n    ’22\n    ’23\n    ’24\n    ’25\n    ’26\n  \n  \n  \n    \n      \n      \n      \n      \n      \n    \n    The Voyage So Far\n  \n  \n  \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n      \n      \n      \n        \n      \n      \n        \n          \n        \n        \n      \n      \n    \n    \n    \n      \n      \n    \n    \n    \n      \n      \n      \n    \n    \n    \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n    \n    \n    \n      \n      \n      \n      \n      \n    \n    \n    \n      \n      \n      \n    \n    \n    \n    \n    \n    \n  \n  \n  \n    \n      \n      \n      \n    \n    \n    \n    AC\n  \n  \n  \n  \n\n\n  ???What comes nextFuture\n  Offworld LabsFull-stack engineer · ’26\n  Message MatrixBackend engineer · ’25–’26\n  Travel, teaching and odd jobsAdventurer · ’24–’25\n  University of OxfordStudent · ’20–’24\n  Exeter Maths SchoolStudent · ’17–’19\n  Here lay dragons"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "\n  \n    \n    \n      \n    \n    BABISSIMO\n  \n",
+    "objectID": "blog/index.html",
+    "href": "blog/index.html",
+    "title": "Blog",
     "section": "",
-    "text": "BABISSIMO"
+    "text": "1 Dec 2026Hello Worldwebpersonal\n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "All\n\n\nData\n\n\nLearning\n\n\nPlay\n\n\nTools\n\n\n\n\n\nTimeywimey↗Tools\n\n\nWatch a video sliced through time at an angle\n\n\n\n\nStrandbeest Simulator↗Learning\n\n\nTheo Jansen’s walking machines, evolved in the browser\n\n\n\n\nRatchet↗Tools\n\n\nFreeAgent timers from the Mac menu bar\n\n\n\n\nTherapy Search↗Tools\n\n\nAn unofficial, simpler front end for the UKCP therapist directory\n\n\n\n\nTrials Trophies↗Data\n\n\nThe results of some vintage car trials\n\n\n\n\nTorus Chess↗Play\n\n\nChess on a doughnut\n\n\n\n\nWorld Happiness Visualisation↗Data\n\n\nAn interactive visualisation of World Happiness Report.\n\n\n\n\nNo matching items"
   }
 ]

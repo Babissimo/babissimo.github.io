@@ -10,6 +10,57 @@
 <atom:link href="https://babissimo.net/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>A blog built with Quarto</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Tue, 01 Dec 2026 12:57:40 GMT</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Hello World</title>
+  <link>https://babissimo.net/blog/posts/hello-world/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><img src="https://babissimo.net/blog/posts/hello-world/cornish-beach.jpg" class="cover-image img-fluid"></p>
+<p>Writing online is something I’ve fancied having a crack at for a long old while. I’ve found the motivation now, thanks to reading Sourish’s <a href="https://sourish.com/why">blog post</a> about why he made a site. Something between the chill nature of his post and the meta matter of George Orwell’s <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/why-i-write/">Why I Write</a> seemed a natural place to start.</p>
+<section id="why-i-like-writing" class="level2">
+<h2 class="anchored" data-anchor-id="why-i-like-writing">why i like writing</h2>
+<p>Writing is a tool for thought. To distil it, extend it, share it, (bop it,) explore it and challenge it. Not quite as Orwell put it, it’s a joy in and of itself, it feeds the ego, it helps one remember and it’s a force for change.</p>
+<p>Back when I was applying to university a friend pointed me toward this <a href="https://essay.app/guide/">essay on how to write essays</a>. One evening we both got obscenely intoxicated and he got himself in a pickle. I thought of this essay and the value of the pen as an extension of the mind. I kept track of my thoughts with my notes app and in doing so was able to help said friend out. It struck me that, sober, I could also think much further with a pen. I also just want to get up my creation-consumption ratio so I am more of an active thinker.</p>
+</section>
+<section id="why-i-got-a-site" class="level2">
+<h2 class="anchored" data-anchor-id="why-i-got-a-site">why i got a site</h2>
+<p>I’ve heard the British Dream is owning a piece of land. That’s rather spenny in this day and age so I’ve opted for e-real-estate. Ignoring that I’m renting my domain, the web will do for now. It gives me greater control over my internet presence - a permanent address for me so I have portability and don’t have to worry about being stuck with a shite host.</p>
+<p>This site is a piece of me. Something demonstrating my character. Having it to point to for others to grok me comes in handy. I hope that it will act as a serendipity engine, helping me meet new lovely folks with shared interests.</p>
+<p>The blog’s name, Babissimo, is a name bestowed upon me by my father. <code>.com</code> and <code>.net</code> are the two TLDs with regulated prices and <code>.com</code> was taken so that settled that. The old school cyber vibes of <code>.net</code> have really grown on me. I’m out here surfing the net, exploring the information superhighway.</p>
+</section>
+<section id="how-the-sausage-is-made" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-sausage-is-made">how the sausage is made</h2>
+<p>I wanted a blog set-up that is a pleasure, convenient and free. This is what I landed on. I have a drafts folder and posts folder in Obsidian. They sync with my homeserver. On a timer, changes there update a staging version of the blog and the production version too which are both built with git and Quarto. I vibed the whole thing together based on tools that seem to give good structure.</p>
+<pre class="mermaid mermaid-js">flowchart TB
+    devices["My devices with Obsidian"]
+    pi["Homeserver"]
+    github["GitHub"]
+    site(["babissimo.net"])
+
+    devices &lt;--&gt;|"Syncthing"| pi
+    pi -.-&gt;|"private preview of drafts"| devices
+    pi --&gt;|"finished posts, by git"| github
+    github --&gt;|"Quarto builds the site"| site</pre>
+</section>
+<section id="what-i-might-write" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-might-write">what i might write</h2>
+<p>I’m thinking on tech, maths, AI, life, nature, fiction, food, media and daft anecdotes. Thank you for checking this out. I hope it has given you a little insight into me and into this place. Feel free to reach out. :)</p>
+<p>Alex, Certified Human</p>
+
+
+</section>
+
+ ]]></description>
+  <category>web</category>
+  <category>personal</category>
+  <guid>https://babissimo.net/blog/posts/hello-world/</guid>
+  <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://babissimo.net/blog/posts/hello-world/cornish-beach.jpg" medium="image" type="image/jpeg"/>
+</item>
 </channel>
 </rss>

@@ -1,10 +1,12 @@
 [
   {
-    "listing": "/projects/index.html",
-    "items": []
+    "listing": "/blog/index.html",
+    "items": [
+      "/blog/posts/hello-world/index.html"
+    ]
   },
   {
-    "listing": "/blog/index.html",
+    "listing": "/projects/index.html",
     "items": []
   }
 ]
