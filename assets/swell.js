@@ -39,7 +39,7 @@
     arc.setAttribute("d", pathThrough(40, 960, 40, (x) => arcBase(x) + k * 1.5 * swell(x, t)));
     // The name also drifts a little way along the arc.
     lettering.setAttribute("startOffset", `${(50 + k * 1.2 * Math.sin((TAU * t) / 13 + 0.8)).toFixed(2)}%`);
-    name.style.letterSpacing = `${(0.36 + k * 0.03 * Math.sin((TAU * t) / 9)).toFixed(4)}em`;
+    name.style.letterSpacing = `calc(var(--track) + ${(k * 0.03 * Math.sin((TAU * t) / 9)).toFixed(4)}em)`;
     // Pivot on the ring (16, 6 before the 0.95 scale), so the anchor swings rather than spins.
     const tilt = k * ((Math.atan(slope(900, t)) * 180) / Math.PI + 3 * Math.sin((TAU * t) / 6.3));
     const lift = k * 0.8 * swell(900, t - 0.6);
@@ -60,14 +60,26 @@
     raf = requestAnimationFrame(frame);
   };
 
+  // Over the cells the name is lettered level and holds still: no water to swell.
+  const level = () => {
+    arc.setAttribute("d", "M 40 292 L 960 292");
+    lettering.setAttribute("startOffset", "50%");
+    name.style.letterSpacing = "";
+    anchorage.setAttribute("transform", "translate(884 122) scale(0.95)");
+  };
+  const onCells = () => document.documentElement.dataset.backdrop === "cells";
+
   const sync = () => {
     cancelAnimationFrame(raf);
     last = null;
+    if (onCells()) { level(); return; }
     if (still.matches) { t = 0; draw(0); return; }
     if (onScreen) raf = requestAnimationFrame(frame);
   };
 
   still.addEventListener("change", sync);
+  // The cells hand over to the sea if they cannot start.
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-backdrop"] });
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     sync();

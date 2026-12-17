@@ -118,6 +118,16 @@ $toc-active-border: $oxblood;
   font-display: swap;
   unicode-range: $latin-range;
 }
+// Cormorant Garamond letters the landing name over the cells background; nothing
+// else asks for it, so no other visit downloads it.
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/assets/fonts/CormorantGaramond-italic-latin.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: $latin-range;
+}
 @font-face {
   font-family: "JetBrains Mono";
   src: url("/assets/fonts/JetBrainsMono-normal-latin.woff2") format("woff2");
@@ -483,6 +493,15 @@ body.post main.content::after {
 // foot of the page; all the air above it is `.landing-stage`.
 // ---------------------------------------------------------------------------
 body.landing {
+  // The palette as the backgrounds' scripts read it, compiled per theme.
+  --paper: #{$paper};
+  --rule: #{$rule};
+  --ink: #{$ink};
+  --oxblood: #{$oxblood};
+  --buoy-green: #{$buoy-green};
+  --buoy-ochre: #{$buoy-ochre};
+  --buoy-blue: #{$buoy-blue};
+
   main.content { max-width: none; padding-inline: clamp(1.2rem, 5vw, 4rem); }
 
   #title-block-header,
@@ -502,26 +521,58 @@ body.landing {
     min-height: 2rem;
   }
 
-  // The filmed sea behind the chart, held to the viewport beneath everything.
-  // The paper wash thickens towards the foot, where the lettering sits.
-  .sea {
+  // The background behind the chart, held to the viewport beneath everything.
+  // assets/backdrops/backdrop.js picks it and names it in <html data-backdrop>.
+  .backdrop {
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
 
-    video { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(rgba($paper, 0.35), rgba($paper, 0.72) 75%);
-    }
+    video,
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
   }
 
-  &.filmed {
-    // Navbar and footer frost over the sea rather than banding it.
+  // Over the sea (and its still, without script) a paper wash thickens
+  // towards the foot, where the lettering sits. The cells carry no wash.
+  @at-root html:not([data-backdrop="cells"]) & .backdrop:not(:empty)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba($paper, 0.35), rgba($paper, 0.72) 75%);
+  }
+
+  // The cells canvas fills .backdrop; the lines canvas lies over the chart, so
+  // the cells' gaps run across the name. assets/backdrops/cells.js draws both.
+  .backdrop .cells,
+  .cells-lines {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cells-lines {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  // A press and hold charges the cells, and must not turn into a pan, a text
+  // selection or a callout. The navbar and footer still scroll the page where
+  // a phone needs it.
+  @at-root html[data-backdrop="cells"] & main.content {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  &:has(.backdrop) {
+    // Navbar and footer frost over the background rather than banding it.
+    // The footer stays above the cells' lines canvas.
+    .nav-footer { position: relative; z-index: 2; }
+
     .navbar,
     .nav-footer {
       background-color: rgba($paper, 0.6);
@@ -562,8 +613,19 @@ body.landing {
     font-size: 92px; // user units of the 1000-wide viewBox
     font-optical-sizing: none;
     font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
-    letter-spacing: 0.36em;
+    // assets/swell.js lets the spacing drift either side of --track.
+    --track: 0.36em;
+    letter-spacing: var(--track);
     fill: $ink;
+  }
+
+  // Over the cells the name takes its own face, a lighter, narrower italic.
+  @at-root html[data-backdrop="cells"] & .chart-name {
+    font-family: "Cormorant Garamond", $serif;
+    font-weight: 300;
+    font-size: 104px;
+    font-variation-settings: normal;
+    --track: 0.3em;
   }
 
   .chart-anchorage {

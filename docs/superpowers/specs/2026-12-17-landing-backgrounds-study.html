@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voronoi background study</title>
+<meta name="claude:search" content="A study for an animated landing-page background: a rounded-corner power diagram whose seeds repel one another, each seed driven by a sine, sum or product mass function, The pointer steers a highlighted cell; pressing and holding charges it white-hot until it blows apart in a switchable blast. The site name is lettered between the cells and the lines, in a choice of typefaces, with explained controls and a light or dark theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Source+Sans+3:wght@400;600&family=IM+Fell+English+SC&family=Cormorant+Garamond:ital,wght@1,300&family=Bodoni+Moda:ital,wght@1,500&family=Instrument+Serif:ital@1&family=Syne:wght@800&family=Unbounded:wght@600&family=Major+Mono+Display&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#FDFBF7,#191614);--surface:light-dark(#F5F1E8,#221E1B);--rule:light-dark(#EAE3D8,#332D28);
+--ink:light-dark(#1F1D1A,#EDE7DC);--muted:light-dark(#6B6459,#A69C8D);--ox:light-dark(#8A3446,#C9697C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+header,main,.controls,footer{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+h1{font:italic 400 clamp(32px,5vw,48px)/1.05 Fraunces,Georgia,serif;margin:40px 0 12px}
+header p{max-width:68ch;color:var(--muted);margin:0 0 24px}
+.controls{display:grid;gap:22px;padding-block:18px 24px;border-block:1px solid var(--rule)}
+.grp h3{font:600 19px/1.2 Fraunces,Georgia,serif;margin:0 0 10px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px 28px;align-items:start}
+small{font-size:13px;line-height:1.4;color:var(--muted)}
+.check span{display:grid;gap:2px}
+label{display:grid;gap:2px;font-size:14px;color:var(--muted)}
+label span{display:flex;justify-content:space-between;gap:8px}
+label b{font-weight:600;color:var(--ink)}
+input[type=range]{width:100%;height:28px;accent-color:var(--ox)}
+select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:0 14px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ox);outline-offset:2px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.check{display:flex;flex-direction:row;align-items:flex-start;gap:10px;min-height:44px;color:var(--ink);font-size:14px;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ox)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:32px 24px;padding-block:28px 40px}
+figure{margin:0}
+figure.big{grid-column:1/-1}
+.stage{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;container-type:inline-size;box-shadow:0 0 0 1px var(--rule);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .fail{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);padding:16px;text-align:center}
+figcaption{margin-top:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h2{font:600 20px/1.2 Fraunces,Georgia,serif;margin:0}
+.f{font:italic 15px/1.45 Fraunces,Georgia,serif;margin:4px 0 0}
+.note{font-size:14px;color:var(--muted);margin:2px 0 0}
+.spark{width:100%;height:52px;display:block;margin-top:8px}
+footer{color:var(--muted);font-size:14px;padding-block:0 48px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mixed population: charge and blast</h1>
+  <p>A power diagram whose seeds repel each other with a force that grows with their mass, and a heavier seed also claims a larger cell. Each seed draws one of the sine, sum or product mass functions and keeps it. Move the pointer over a panel, or tap it, to steer the oxblood cell. Press and hold, with the mouse or a finger, and the cursor turns from a repeller into an attractor. As it charges, its cell heats towards white and shakes harder, then blows apart; release and press again to recharge. Each part of the blast has its own switch. The trace under the panel plots five seeds' masses over the last 90 seconds.</p>
+</header>
+
+<section class="controls" aria-label="Controls">
+  <div class="acts">
+    <button id="play" type="button">Pause</button>
+    <button id="reseed" type="button">Reseed</button>
+  </div>
+  <div class="grp"><h3>Lettering and theme</h3>
+    <div class="ctl">
+      <label><b>Theme</b><select id="theme"><option value="auto">Viewer’s setting</option><option value="light">Light</option><option value="dark">Dark</option></select><small>Light or dark palette for the page and the cells.</small></label>
+      <label><b>Typeface</b><select id="face"><option value="fraunces">Fraunces italic</option><option value="fell">IM Fell English SC</option><option value="cormorant" selected>Cormorant Garamond light italic</option><option value="bodoni">Bodoni Moda italic</option><option value="instrument">Instrument Serif italic</option><option value="syne">Syne extra bold</option><option value="unbounded">Unbounded</option><option value="majormono">Major Mono Display</option><option value="pinyon">Pinyon Script</option></select><small>Face for the name, drawn over the cell colours and under the lines.</small></label>
+      <label class="check"><input id="letter" type="checkbox" checked><span><b>Lettering</b><small>Shows the name where it sits on the landing page.</small></span></label>
+    </div>
+  </div>
+  <div class="grp"><h3>Cells</h3>
+    <div class="ctl">
+      <label><span><b>Seeds</b><output id="n-o"></output></span><input id="n" type="range" min="8" max="40" value="24"><small>How many cells. Changing it reseeds.</small></label>
+      <label><span><b>Gap</b><output id="gap-o"></output></span><input id="gap" type="range" min="0" max="16" step="0.5" value="6"><small>Width of the paper lines between cells.</small></label>
+      <label><span><b>Corner rounding</b><output id="round-o"></output></span><input id="round" type="range" min="0" max="40" value="14"><small>Radius the cell corners are rounded to.</small></label>
+      <label><span><b>Size from mass</b><output id="size-o"></output></span><input id="size" type="range" min="0" max="1" step="0.05" value="0.6"><small>How much a heavier seed grows its cell. At 0 every cell is a plain Voronoi cell.</small></label>
+      <label><span><b>Tint</b><output id="tint-o"></output></span><input id="tint" type="range" min="0.3" max="3" step="0.1" value="2.5"><small>Strength of the cell colours against the paper.</small></label>
+      <label><b>Colours</b><select id="hues"><option value="ink-ochre" selected>Ink and ochre</option><option value="ochre">Ochre alone</option><option value="ink">Ink alone</option><option value="green-ochre">Green and ochre</option><option value="buoys">All four buoy colours</option></select><small>Which of the site’s chart colours the cells are washed in. Oxblood stays the cursor’s.</small></label>
+      <label><span><b>Shades</b><output id="shades-o"></output></span><input id="shades" type="range" min="1" max="4" step="1" value="2"><small>How many strengths each colour comes in. At 1 every cell of a colour is the same.</small></label>
+    </div>
+  </div>
+  <div class="grp"><h3>Motion</h3>
+    <div class="ctl">
+      <label><span><b>Mass swing a</b><output id="amp-o"></output></span><input id="amp" type="range" min="0" max="0.9" step="0.05" value="0.6"><small>How far each mass swings either side of 1.</small></label>
+      <label><span><b>Shortest period</b><output id="plo-o"></output></span><input id="plo" type="range" min="4" max="40" value="6"><small>Shortest time a seed’s mass takes to cycle. Changing it reseeds.</small></label>
+      <label><span><b>Longest period</b><output id="phi-o"></output></span><input id="phi" type="range" min="8" max="90" value="16"><small>Longest cycle a seed can draw. Changing it reseeds.</small></label>
+      <label><span><b>Tempo</b><output id="tempo-o"></output></span><input id="tempo" type="range" min="0.25" max="3" step="0.05" value="1"><small>Speeds every mass function up or slows it down together.</small></label>
+      <label><span><b>Push</b><output id="push-o"></output></span><input id="push" type="range" min="0.2" max="3" step="0.1" value="1"><small>Strength of the repulsion between seeds.</small></label>
+      <label><span><b>Drag</b><output id="drag-o"></output></span><input id="drag" type="range" min="0.5" max="5" step="0.1" value="1.6"><small>How quickly seeds lose speed. Higher is calmer.</small></label>
+    </div>
+  </div>
+  <div class="grp"><h3>Cursor</h3>
+    <div class="ctl">
+      <label><b>Cursor follow</b><select id="follow"><option value="spring">Critically damped spring</option><option value="exp">Exponential approach</option></select><small>How the cursor’s cell chases the pointer. The spring eases in and out; exponential sets off at full speed.</small></label>
+      <label><span><b>Lag</b><output id="lag-o"></output></span><input id="lag" type="range" min="0" max="100" value="71"><small>How far behind the pointer the cell trails. The percentage is how much of the gap closes each frame at 60 fps.</small></label>
+      <label><span><b>Cursor room</b><output id="room-o"></output></span><input id="room" type="range" min="0.06" max="0.35" step="0.01" value="0.16"><small>Radius kept clear round the cursor, so its cell never closes up.</small></label>
+    </div>
+  </div>
+  <div class="grp"><h3>Hold and blast</h3>
+    <div class="ctl">
+      <label><span><b>Pull when held</b><output id="pull-o"></output></span><input id="pull" type="range" min="0" max="4" step="0.1" value="1.5"><small>Strength of the attraction while you press and hold.</small></label>
+      <label><span><b>Charge time</b><output id="charge-o"></output></span><input id="charge" type="range" min="1" max="10" step="0.5" value="4"><small>How long a hold takes to heat to white (black in light mode) and blow.</small></label>
+      <label><span><b>Shake</b><output id="shake-o"></output></span><input id="shake" type="range" min="0" max="3" step="0.1" value="1"><small>How violently the hot cell trembles as it charges.</small></label>
+      <label><span><b>Blast strength</b><output id="blast-o"></output></span><input id="blast" type="range" min="0.3" max="3" step="0.1" value="1.5"><small>Scales the outward push, the shards’ speed and the screen shake.</small></label>
+    </div>
+  </div>
+  <div class="grp"><h3>Ending</h3>
+    <div class="ctl">
+      <label class="check"><input id="e-implode" type="checkbox" checked><span><b>Implode</b><small>The cell collapses to a point for a moment before it blows.</small></span></label>
+      <label class="check"><input id="e-kick" type="checkbox" checked><span><b>Blast</b><small>Every seed is thrown outward.</small></span></label>
+      <label class="check"><input id="e-wave" type="checkbox" checked><span><b>Shockwave</b><small>A bright ring races out from the blast.</small></span></label>
+      <label class="check"><input id="e-flash" type="checkbox" checked><span><b>Flash</b><small>The whole frame flashes and fades.</small></span></label>
+      <label class="check"><input id="e-shards" type="checkbox" checked><span><b>Shards</b><small>White-hot fragments fly out, cool and vanish.</small></span></label>
+      <label class="check"><input id="e-quake" type="checkbox" checked><span><b>Screen shake</b><small>The frame jolts and settles.</small></span></label>
+      <label class="check"><input id="e-ash" type="checkbox" checked><span><b>Burnt out</b><small>The cursor’s cell is left charred (bleached in light mode) and slowly recovers.</small></span></label>
+    </div>
+  </div>
+</section>
+
+<main id="grid"></main>
+
+<footer>A throwaway study. The site version would hold still under reduced motion; here it starts paused instead, with Play to start it.</footer>
+
+<script>
+{
+const TAU = Math.PI * 2, PHI = (1 + Math.sqrt(5)) / 2;
+// MC is the cursor's mass in the physics; MW the mass its cell is sized from.
+const ASPECT = 1.6, MAXN = 48, DT = 1 / 120, MC = 2.4, MW = 1.7, HIST = 600, SAMPLE = 0.15;
+const $ = (id) => document.getElementById(id);
+const rand = (a, b) => a + Math.random() * (b - a);
+
+
+// Each g returns a shape in [-1, 1]; mass is 1 + a·g, so it stays positive while a < 1.
+const sine = (t, p) => Math.sin(p.b * t + p.c);
+const sum = (t, p) => 0.6 * Math.sin(p.b * t + p.c) + 0.4 * Math.sin(PHI * p.b * t + p.c2);
+const env = (t, p, ph) => Math.sin(p.b * 0.27 * t + ph);
+const product = (t, p) => Math.sin(p.b * t + p.c) * env(t, p, p.c2);
+const mixed = (t, p) => [sine, sum, product][p.pick](t, p);
+const VARIANTS = [
+  { name: "Mixed population", f: "each seed draws one of sine, sum or product", big: true,
+    note: "Press and hold to charge; it ends in a blast you can take apart with the switches.", g: mixed },
+];
+
+const PAL = {
+  light: { paper: "#FDFBF7", ox: "#8A3446", rule: "#EAE3D8", tints: ["#3D6B54", "#C1902E", "#3B5F86", "#1F1D1A"],
+           // On paper the effects run the other way: the cell charges to black, the glow is a
+           // shadow, the flash goes dark, and a spent cell is bleached rather than charred.
+           heat: ["#7A2A3A", "#4A1A24", "#24100F", "#0A0807"], ink: "#1F1D1A", glow: "#2A1418", flash: "#14100E", ash: "#FFFFFF" },
+  dark:  { paper: "#191614", ox: "#C9697C", rule: "#332D28", tints: ["#78AB8E", "#DDB15A", "#7FA3CB", "#EDE7DC"],
+           heat: ["#D2503A", "#F08A3C", "#FFD36A", "#FFFFFF"], ink: "#EDE7DC", glow: "#F08A3C", flash: "#FFF6E0", ash: "#080706" },
+};
+// Indices into PAL tints, which are the site's buoy green, ochre and blue, then ink.
+const HUES = { "ink-ochre": [3, 1], ochre: [1], ink: [3], "green-ochre": [0, 1], buoys: [0, 1, 2, 3] };
+// Each seed keeps two fixed draws, so changing the colour set or shade count recolours without reseeding.
+const hueOf = (n) => { const set = HUES[P.hues] || HUES["ink-ochre"]; return set[Math.floor(n.hue * set.length)]; };
+const shadeOf = (n) => P.shades < 2 ? 0.12 : 0.07 + 0.10 * Math.floor(n.shade * P.shades) / (P.shades - 1);
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const mix = (a, b, s) => a.map((v, i) => v + (b[i] - v) * s);
+// Cool colour, then red, orange, yellow and white as heat runs from 0 to 1.
+const HEAT_AT = [0, 0.3, 0.55, 0.78, 1];
+const heatColour = (h, cool, ramp) => {
+  const stops = [cool, ...ramp.map(rgb)];
+  let i = 1;
+  while (i < HEAT_AT.length - 1 && h > HEAT_AT[i]) i++;
+  const s = (h - HEAT_AT[i - 1]) / (HEAT_AT[i] - HEAT_AT[i - 1]);
+  return mix(stops[i - 1], stops[i], Math.min(Math.max(s, 0), 1));
+};
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const palette = () => {
+  const t = document.documentElement.dataset.theme;
+  return PAL[(t ? t === "dark" : dark.matches) ? "dark" : "light"];
+};
+
+// Lettering faces. track is letter spacing in em; the name is fitted to the frame's width.
+const FACES = {
+  fraunces:   { font: 'italic 400 {px}px Fraunces', track: 0.36 },
+  fell:       { font: '400 {px}px "IM Fell English SC"', track: 0.24 },
+  cormorant:  { font: 'italic 300 {px}px "Cormorant Garamond"', track: 0.3 },
+  bodoni:     { font: 'italic 500 {px}px "Bodoni Moda"', track: 0.16 },
+  instrument: { font: 'italic 400 {px}px "Instrument Serif"', track: 0.14 },
+  syne:       { font: '800 {px}px Syne', track: 0.06 },
+  unbounded:  { font: '600 {px}px Unbounded', track: 0.12 },
+  majormono:  { font: '400 {px}px "Major Mono Display"', track: 0.18, text: "babissimo" },
+  pinyon:     { font: '400 {px}px "Pinyon Script"', track: 0.02, text: "Babissimo" },
+};
+const P = {};
+const lagOf = (v) => 0.01 * Math.pow(150, v / 100);
+const fmt = {
+  lag: (v) => { const tau = lagOf(v); return `${tau.toFixed(2)} s · ${Math.round(100 * (1 - Math.exp(-1 / (60 * tau))))}% a frame`; },
+  n: (v) => v, gap: (v) => `${v} px`, round: (v) => `${v} px`,
+  size: (v) => (+v).toFixed(2), amp: (v) => (+v).toFixed(2),
+  push: (v) => `${(+v).toFixed(1)}×`, plo: (v) => `${v} s`, phi: (v) => `${v} s`, drag: (v) => `${(+v).toFixed(1)} /s`, pull: (v) => `${(+v).toFixed(1)}×`, room: (v) => (+v).toFixed(2), charge: (v) => `${(+v).toFixed(1)} s`, shake: (v) => `${(+v).toFixed(1)}×`, blast: (v) => `${(+v).toFixed(1)}×`, tempo: (v) => `${(+v).toFixed(2)}×`, tint: (v) => `${(+v).toFixed(1)}×`, shades: (v) => `${v}`,
+};
+
+// ---- WebGL 2 ----
+const VS = `#version 300 es
+in vec2 v; void main(){ gl_Position = vec4(v, 0.0, 1.0); }`;
+// Power diagram: the nearest seed minimises |p − x|² − w. The signed distance from p to the
+// edge it shares with seed j is (pd_j − pd_i) / (2|x_j − x_i|), and a smooth minimum over
+// those distances rounds the corners of the inset cell.
+const FS = `#version 300 es
+precision highp float;
+uniform vec4 uN[${MAXN}];
+uniform vec3 uC[${MAXN}];
+uniform int uCount;
+uniform vec2 uRes;
+uniform vec3 uGap;
+uniform float uHalf, uK, uGlow, uGlowR;
+uniform vec3 uHot;
+uniform vec2 uCur, uBoom;
+uniform vec3 uWave, uFlashCol;
+uniform float uFlash, uTextOn;
+uniform vec3 uInk;
+uniform sampler2D uText;
+out vec4 o;
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  float best = 1e20; int bi = 0;
+  for (int i = 0; i < ${MAXN}; i++) {
+    if (i >= uCount) break;
+    vec2 d = p - uN[i].xy; float pd = dot(d, d) - uN[i].z;
+    if (pd < best) { best = pd; bi = i; }
+  }
+  vec2 xi = uN[bi].xy;
+  float e = 1e5;
+  for (int j = 0; j < ${MAXN}; j++) {
+    if (j >= uCount) break;
+    if (j == bi) continue;
+    vec2 d = p - uN[j].xy; float pd = dot(d, d) - uN[j].z;
+    float dj = (pd - best) / (2.0 * max(length(uN[j].xy - xi), 1e-3));
+    float h = max(uK - abs(e - dj), 0.0) / max(uK, 1e-4);
+    e = min(e, dj) - h * h * uK * 0.25;
+  }
+  float a = smoothstep(uHalf - 0.75, uHalf + 0.75, e);
+  // The name sits on the cell colours; the gap colour then covers it, so the lines run over the letters.
+  vec3 fill = mix(uC[bi], uInk, texture(uText, p / uRes).a * uTextOn);
+  vec3 col = mix(uGap, fill, a);
+  if (bi != 0) col = mix(col, uHot, uGlow * exp(-length(p - uCur) / uGlowR));
+  // Shockwave: a Gaussian ring of radius uWave.x and width uWave.y, at strength uWave.z.
+  float q = (length(p - uBoom) - uWave.x) / max(uWave.y, 1.0);
+  col = mix(col, uFlashCol, uWave.z * exp(-q * q));
+  col = mix(col, uFlashCol, uFlash);
+  o = vec4(col, 1.0);
+}`;
+
+function makeGL(canvas) {
+  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "v");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const u = {};
+  for (const n of ["uN", "uC", "uCount", "uRes", "uGap", "uHalf", "uK", "uGlow", "uGlowR", "uHot", "uCur", "uBoom", "uWave", "uFlashCol", "uFlash", "uTextOn", "uInk", "uText"]) u[n] = gl.getUniformLocation(prog, n);
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]])
+    gl.texParameteri(gl.TEXTURE_2D, k, v);
+  return { gl, u, tex, nodes: new Float32Array(MAXN * 4), cols: new Float32Array(MAXN * 3) };
+}
+
+// ---- Simulation ----
+function seed(p) {
+  p.t = rand(0, 100); p.acc = 0; p.sampleAcc = 0;
+  p.nodes = Array.from({ length: P.n }, () => ({
+    x: rand(0.08, ASPECT - 0.08), y: rand(0.08, 0.92), vx: 0, vy: 0, m: 1,
+    b: TAU / rand(P.plo, P.phi), c: rand(0, TAU), c2: rand(0, TAU), c3: rand(0, TAU), c4: rand(0, TAU), pick: Math.floor(rand(0, 3)),
+    hue: Math.random(), shade: Math.random(),
+  }));
+  p.cur = { x: ASPECT / 2, y: 0.5, vx: 0, vy: 0, tx: ASPECT / 2, ty: 0.5, u: 0, vu: 0, jx: 0, jy: 0 };
+  p.held = false; p.spent = false; p.heat = 0; p.rt = 0;
+  p.imp = null; p.boomT = null; p.boom = { x: 0, y: 0 }; p.ash = 0; p.shards = [];
+  for (let i = 0; i < 360; i++) step(p, DT);
+  // The trace opens already full: the last 30 s of each mass, worked back from now.
+  p.hist = p.nodes.slice(0, 5).map((n) => Float32Array.from({ length: HIST }, (_, i) =>
+    1 + P.amp * p.v.g(p.t - (HIST - i) * SAMPLE * P.tempo, n)));
+  p.hi = 0;
+}
+
+// Critically damped spring on one value: velocity stays continuous, so a jump in the
+// target eases in as well as out.
+function spring(o, k, vk, target, tau, dt) {
+  const w = 2 / tau, x = w * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+  const ch = o[k] - target, tmp = (o[vk] + w * ch) * dt;
+  o[vk] = (o[vk] - w * tmp) * e;
+  o[k] = target + (ch + tmp) * e;
+}
+
+function follow(c, dt) {
+  const tau = P.lag;
+  if (P.follow === "exp") {
+    // Frame-rate independent: the same lag at 30, 60 or 120 Hz.
+    const k = 1 - Math.exp(-dt / tau);
+    c.x += (c.tx - c.x) * k; c.y += (c.ty - c.y) * k; c.vx = c.vy = 0;
+    return;
+  }
+  spring(c, "x", "vx", c.tx, tau, dt);
+  spring(c, "y", "vy", c.ty, tau, dt);
+}
+
+const IMPLODE = 0.14, SHARDS = 7;
+function explode(p) {
+  const c = p.cur, ox = c.x + c.jx, oy = c.y + c.jy;
+  p.boomT = 0; p.boom = { x: ox, y: oy }; p.heat = 0;
+  if (P.ash) p.ash = 1;
+  if (P.kick) for (const n of p.nodes) {
+    // Outward kick, strongest close in but felt across the whole frame.
+    const dx = n.x - ox, dy = n.y - oy, r = Math.hypot(dx, dy) + 1e-3;
+    const k = 2.2 * P.blast * (0.35 + 0.65 * Math.exp(-r / 0.35));
+    n.vx += (dx / r) * k; n.vy += (dy / r) * k;
+  }
+  if (P.shards) p.shards = Array.from({ length: SHARDS }, (_, i) => {
+    const a = (TAU * (i + rand(-0.3, 0.3))) / SHARDS, v = rand(1.2, 2.6) * P.blast;
+    return { x: ox, y: oy, vx: v * Math.cos(a), vy: v * Math.sin(a), t: 0, life: rand(0.9, 1.6) };
+  });
+}
+
+function step(p, dt) {
+  const ns = p.nodes, c = p.cur, g = p.v.g;
+  p.t += dt * P.tempo;
+  for (const n of ns) n.m = 1 + P.amp * g(p.t, n);
+  follow(c, dt);
+  // A hold charges for P.charge seconds, then blows; it cannot charge again until the
+  // pointer is released. u eases between 0 (repelling) and 1 (attracting).
+  const charging = p.held && !p.spent;
+  if (charging) {
+    p.heat = Math.min(1, p.heat + dt / P.charge);
+    if (p.heat >= 1) { p.spent = true; if (P.implode) p.imp = 0; else explode(p); }
+  } else if (p.imp !== null) {
+    // Implosion: the cell collapses to a point, still pulling, before it blows.
+    p.imp += dt;
+    if (p.imp >= IMPLODE) { p.imp = null; explode(p); }
+  } else p.heat = Math.max(0, p.heat - dt / 1.5);
+  spring(c, "u", "vu", charging || p.imp !== null ? 1 : 0, 0.25, dt);
+  if (p.boomT !== null) { p.boomT += dt; if (p.boomT > 3) p.boomT = null; }
+  p.ash = Math.max(0, p.ash - dt / 2.5);
+  // Shards fly ballistically with heavy drag and bounce off the frame; they push nobody.
+  p.shards = p.shards.filter((sh) => (sh.t += dt) < sh.life);
+  for (const sh of p.shards) {
+    const d = Math.exp(-2.4 * dt);
+    sh.vx *= d; sh.vy *= d; sh.x += sh.vx * dt; sh.y += sh.vy * dt;
+    if (sh.x < 0 || sh.x > ASPECT) { sh.vx = -sh.vx; sh.x = Math.min(Math.max(sh.x, 0), ASPECT); }
+    if (sh.y < 0 || sh.y > 1) { sh.vy = -sh.vy; sh.y = Math.min(Math.max(sh.y, 0), 1); }
+  }
+  // The shake grows as heat², from two incommensurate tremors plus a little grit.
+  p.rt += dt;
+  const A = 0.03 * P.shake * (p.imp !== null ? 1.6 : p.heat * p.heat), rt = p.rt;
+  c.jx = A * (0.5 * Math.sin(53 * rt) + 0.3 * Math.sin(87 * rt + 1.7) + 0.4 * (Math.random() - 0.5));
+  c.jy = A * (0.5 * Math.sin(61 * rt + 0.4) + 0.3 * Math.sin(79 * rt + 2.9) + 0.4 * (Math.random() - 0.5));
+  const cx = c.x + c.jx, cy = c.y + c.jy;
+  const u = Math.min(Math.max(c.u, 0), 1);
+  // The pull has the same strength at any distance, so every seed on screen feels it.
+  // The core equals it at the room's edge and rises as r⁻⁶ inside, keeping the cursor's cell open.
+  const K = 1.5 * P.pull, Kc = Math.max(1.5, K), R0 = P.room;
+  const G = 0.006 * P.push, Gw = 0.3 * G, eps2 = 0.0016, damp = Math.exp(-P.drag * dt);
+  // Seeds may move faster while pulled, so the gather reads as one gesture, and faster
+  // still just after a blast, which decays over about half a second.
+  const blast = p.boomT === null ? 0 : Math.exp(-p.boomT / 0.5);
+  const vmax = 0.3 + 1.2 * u + 3.5 * P.blast * blast;
+  for (let i = 0; i < ns.length; i++) {
+    const a = ns[i];
+    let ax = 0, ay = 0;
+    const push = (x, y, m) => {
+      const dx = a.x - x, dy = a.y - y, r2 = dx * dx + dy * dy + eps2, f = (G * m) / (r2 * Math.sqrt(r2));
+      ax += dx * f; ay += dy * f;
+    };
+    for (let j = 0; j < ns.length; j++) if (j !== i) push(ns[j].x, ns[j].y, ns[j].m);
+    push(cx, cy, MC * (1 - u));
+    {
+      const dx = a.x - cx, dy = a.y - cy, r = Math.sqrt(dx * dx + dy * dy + eps2);
+      const f = (Kc * (R0 / r) ** 6 - u * K) / r;
+      ax += dx * f; ay += dy * f;
+    }
+    // Walls repel like a row of seeds, so nobody piles up against the frame.
+    const wall = (d) => Gw / Math.max(d, 0.01) ** 2;
+    ax += wall(a.x) - wall(ASPECT - a.x);
+    ay += wall(a.y) - wall(1 - a.y);
+    a.vx = (a.vx + ax * dt) * damp;
+    a.vy = (a.vy + ay * dt) * damp;
+    // Soft speed limit: tanh eases into the cap rather than clipping at it.
+    const sp = Math.hypot(a.vx, a.vy);
+    if (sp > 1e-9) { const k = (vmax * Math.tanh(sp / vmax)) / sp; a.vx *= k; a.vy *= k; }
+    a.x = Math.min(Math.max(a.x + a.vx * dt, 0.004), ASPECT - 0.004);
+    a.y = Math.min(Math.max(a.y + a.vy * dt, 0.004), 0.996);
+  }
+}
+
+// Draws the name in white on a transparent canvas the size of the frame and uploads it;
+// the shader takes only its alpha. Rebaked when the size or face changes.
+const letterCanvas = document.createElement("canvas");
+async function bake(p) {
+  const r = p.r, cv = p.canvas, face = FACES[P.face] || FACES.cormorant, text = face.text || "BABISSIMO";
+  const key = [cv.width, cv.height, P.face].join();
+  if (!r || p.baked === key || !cv.width) return;
+  p.baked = key;
+  try { await document.fonts.load(face.font.replace("{px}", 100), text); } catch {}
+  if (p.baked !== key) return;
+  const W = cv.width, H = cv.height, c = letterCanvas;
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  // Spacing is laid out glyph by glyph, since canvas letterSpacing is not everywhere yet.
+  const fit = (px) => {
+    ctx.font = face.font.replace("{px}", px);
+    const ws = [...text].map((ch) => ctx.measureText(ch).width);
+    return { ws, total: ws.reduce((a, b) => a + b, 0) + face.track * px * (ws.length - 1) };
+  };
+  const px = Math.min((100 * 0.72 * W) / fit(100).total, 0.2 * H);
+  const { ws, total } = fit(px);
+  ctx.fillStyle = "#fff";
+  ctx.textBaseline = "alphabetic";
+  let x = (W - total) / 2;
+  [...text].forEach((ch, i) => { ctx.fillText(ch, x, H * 0.9); x += ws[i] + face.track * px; });
+  const { gl, tex } = r;
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+}
+
+function draw(p) {
+  const r = p.r;
+  if (!r) return;
+  const { gl, u, nodes, cols } = r, cv = p.canvas, H = cv.height;
+  const pal = palette(), paper = rgb(pal.paper), tints = pal.tints.map(rgb);
+  const L2 = ASPECT / (p.nodes.length + 1), ws = P.size * L2;
+  // w is the power weight in simulation units².
+  const put = (i, x, y, w, col) => {
+    nodes.set([x * H, y * H, w * H * H, 0], i * 4);
+    cols.set(col, i * 3);
+  };
+  const pull = Math.min(Math.max(p.cur.u, 0), 1);
+  // Outweighing the heaviest seed by R0²/2 puts the cell's edge about ¾ of the way to a seed
+  // held at R0, so the cursor's region never closes up.
+  const h = p.heat;
+  // After a blast the cell is burnt out, and recovers its colour over a few seconds.
+  const cool = mix(mix(paper, rgb(pal.ox), Math.min((0.28 + 0.22 * pull) * P.tint, 0.9)), rgb(pal.ash), 0.85 * p.ash);
+  const cx = p.cur.x + p.cur.jx, cy = p.cur.y + p.cur.jy;
+  // The cell swells a little as it heats.
+  let wCur = Math.max(ws * (MW - 1), ws * P.amp + 0.5 * P.room * P.room) + 0.6 * h * P.room * P.room;
+  // Imploding, the cell's weight falls through zero, so it shrinks to a point.
+  if (p.imp !== null) { const k = Math.min(p.imp / IMPLODE, 1) ** 2; wCur += (-0.03 - wCur) * k; }
+  wCur -= 0.03 * p.ash;
+  put(0, cx, cy, wCur, heatColour(p.imp !== null ? 1 : h, cool, pal.heat));
+  p.nodes.forEach((n, i) => put(i + 1, n.x, n.y, ws * (n.m - 1), mix(paper, tints[hueOf(n)], Math.min(shadeOf(n) * P.tint, 0.9))));
+  // Shards start white-hot, cool through the ramp, and their weight sinks until the cell vanishes.
+  const base = p.nodes.length + 1;
+  p.shards.forEach((sh, i) => {
+    const k = sh.t / sh.life;
+    put(base + i, sh.x, sh.y, 0.4 * P.room * P.room - 0.12 * k ** 1.3, heatColour(Math.max(0, 1 - 1.4 * k), cool, pal.heat));
+  });
+  gl.viewport(0, 0, cv.width, H);
+  gl.uniform4fv(u.uN, nodes);
+  gl.uniform3fv(u.uC, cols);
+  gl.uniform1i(u.uCount, base + p.shards.length);
+  gl.uniform2f(u.uRes, cv.width, H);
+  gl.uniform3f(u.uGap, ...paper);
+  gl.uniform1f(u.uHalf, (P.gap * p.dpr) / 2);
+  gl.uniform1f(u.uK, P.round * p.dpr);
+  gl.uniform1f(u.uGlow, 0.55 * h ** 1.5);
+  gl.uniform1f(u.uGlowR, P.room * H * (0.6 + 1.4 * h));
+  gl.uniform3f(u.uHot, ...rgb(pal.glow));
+  gl.uniform2f(u.uCur, cx * H, cy * H);
+  const bt = p.boomT ?? 9;
+  gl.uniform2f(u.uBoom, p.boom.x * H, p.boom.y * H);
+  gl.uniform3f(u.uWave, 2.4 * bt * H, (0.03 + 0.08 * bt) * H, P.wave ? 0.85 * Math.max(0, 1 - bt / 0.9) ** 2 : 0);
+  gl.uniform3f(u.uFlashCol, ...rgb(pal.flash));
+  gl.uniform1f(u.uTextOn, P.letter ? 0.94 : 0);
+  gl.uniform3f(u.uInk, ...rgb(pal.ink));
+  const imp = p.imp === null ? 0 : p.imp / IMPLODE;
+  gl.uniform1f(u.uFlash, P.flash ? Math.max(0.25 * imp * imp, 0.9 * Math.exp(-bt / 0.11)) : 0);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+function sample(p, dt) {
+  p.sampleAcc += dt;
+  while (p.sampleAcc >= SAMPLE) {
+    p.sampleAcc -= SAMPLE;
+    p.hist.forEach((h, k) => { h[p.hi] = p.nodes[k] ? p.nodes[k].m : 1; });
+    p.hi = (p.hi + 1) % HIST;
+  }
+}
+
+function drawSpark(p) {
+  const cv = p.spark, ctx = p.sctx, w = cv.width, h = cv.height, pal = palette();
+  ctx.clearRect(0, 0, w, h);
+  const y = (m) => h - (m / 2) * (h - 4) - 2;
+  ctx.strokeStyle = pal.rule; ctx.lineWidth = p.dpr;
+  ctx.beginPath(); ctx.moveTo(0, y(1)); ctx.lineTo(w, y(1)); ctx.stroke();
+  ctx.lineWidth = 1.5 * p.dpr; ctx.lineJoin = "round";
+  p.hist.forEach((hs, k) => {
+    const n = p.nodes[k];
+    ctx.strokeStyle = n ? pal.tints[hueOf(n)] : pal.rule;
+    ctx.beginPath();
+    for (let i = 0; i < HIST; i++) {
+      const v = hs[(p.hi + i) % HIST], x = (i / (HIST - 1)) * w;
+      i ? ctx.lineTo(x, y(v)) : ctx.moveTo(x, y(v));
+    }
+    ctx.stroke();
+  });
+}
+
+// ---- Page ----
+const grid = $("grid");
+grid.innerHTML = VARIANTS.map((v, i) => `
+  <figure id="v${i}"${v.big ? ' class="big"' : ""}>
+    <div class="stage"><canvas></canvas></div>
+    <figcaption>
+      <div class="head"><h2>${v.name}</h2><button type="button" class="big-btn" aria-pressed="${!!v.big}">${v.big ? "Shrink" : "Enlarge"}</button></div>
+      <p class="f">m(t) = ${v.f}</p>
+      <p class="note">${v.note}</p>
+      <canvas class="spark" aria-label="Mass of five seeds over the last 90 seconds"></canvas>
+    </figcaption>
+  </figure>`).join("");
+
+const panels = VARIANTS.map((v, i) => {
+  const fig = $(`v${i}`), stage = fig.querySelector(".stage"), canvas = stage.querySelector("canvas"), spark = fig.querySelector(".spark");
+  const p = { v, fig, stage, canvas, spark, sctx: spark.getContext("2d"), visible: true, dpr: 1 };
+  try { p.r = makeGL(canvas); } catch (err) { console.error(err); p.r = null; }
+  if (!p.r) stage.insertAdjacentHTML("beforeend", `<div class="fail">This needs WebGL 2.</div>`);
+  const aim = (e) => { const b = stage.getBoundingClientRect(); p.cur.tx = (e.clientX - b.left) / b.height; p.cur.ty = (e.clientY - b.top) / b.height; };
+  stage.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || p.held) aim(e); });
+  stage.addEventListener("pointerdown", (e) => { aim(e); p.held = true; p.spent = false; try { stage.setPointerCapture(e.pointerId); } catch {} });
+  for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) stage.addEventListener(ev, () => { p.held = false; p.spent = false; });
+  // A long press would otherwise open the phone's context menu.
+  stage.addEventListener("contextmenu", (e) => e.preventDefault());
+  const btn = fig.querySelector(".big-btn");
+  btn.addEventListener("click", () => {
+    const on = fig.classList.toggle("big");
+    btn.textContent = on ? "Shrink" : "Enlarge";
+    btn.setAttribute("aria-pressed", on);
+  });
+  return p;
+});
+
+const sizer = new ResizeObserver(() => {
+  for (const p of panels) {
+    p.dpr = Math.min(devicePixelRatio || 1, 1.5);
+    p.canvas.width = Math.round(p.canvas.clientWidth * p.dpr);
+    p.canvas.height = Math.round(p.canvas.clientHeight * p.dpr);
+    p.spark.width = Math.round(p.spark.clientWidth * p.dpr);
+    p.spark.height = Math.round(p.spark.clientHeight * p.dpr);
+  }
+});
+panels.forEach((p) => { sizer.observe(p.stage); sizer.observe(p.spark); });
+
+const watcher = new IntersectionObserver((entries) => {
+  for (const en of entries) { const p = panels.find((q) => q.fig === en.target); if (p) p.visible = en.isIntersecting; }
+});
+panels.forEach((p) => watcher.observe(p.fig));
+
+// The viewer may set data-theme itself; "Viewer’s setting" puts that back.
+const viewerTheme = document.documentElement.dataset.theme;
+const read = () => {
+  P.follow = $("follow").value;
+  P.lag = lagOf(+$("lag").value);
+  for (const k of ["n", "gap", "round", "size", "amp", "push", "tempo", "tint", "shades", "plo", "phi", "drag", "pull", "room", "charge", "shake", "blast"]) P[k] = +$(k).value;
+  for (const k of ["implode", "kick", "wave", "flash", "shards", "quake", "ash"]) P[k] = $(`e-${k}`).checked;
+  for (const k of Object.keys(fmt)) $(`${k}-o`).textContent = fmt[k]($(k).value);
+  P.letter = $("letter").checked;
+  P.face = $("face").value;
+  P.hues = $("hues").value;
+  const theme = $("theme").value, root = document.documentElement;
+  if (theme === "auto") { if (viewerTheme) root.dataset.theme = viewerTheme; else delete root.dataset.theme; }
+  else root.dataset.theme = theme;
+};
+// Seed count and periods are fixed per seed, so changing them reseeds.
+let seeded = "";
+const key = () => [P.n, P.plo, P.phi].join();
+const reseedAll = () => { seeded = key(); panels.forEach(seed); };
+document.querySelector(".controls").addEventListener("input", () => { read(); if (key() !== seeded) reseedAll(); });
+document.querySelector(".controls").addEventListener("change", read);
+read();
+reseedAll();
+
+let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const playBtn = $("play");
+const syncPlay = () => { playBtn.textContent = playing ? "Pause" : "Play"; };
+playBtn.addEventListener("click", () => { playing = !playing; syncPlay(); });
+$("reseed").addEventListener("click", reseedAll);
+syncPlay();
+
+let last = null;
+const frame = (now) => {
+  const dt = last === null ? 0 : Math.min((now - last) / 1000, 0.1);
+  last = now;
+  for (const p of panels) {
+    if (!p.visible) continue;
+    if (playing) {
+      // Fixed physics step: a dropped frame changes nothing but smoothness.
+      p.acc += dt;
+      while (p.acc >= DT) { step(p, DT); p.acc -= DT; }
+      sample(p, dt);
+    }
+    bake(p);
+    draw(p);
+    // Screen shake: random jolts that die away over about a quarter of a second. The slight
+    // zoom keeps the canvas edges out of sight while it moves.
+    const jolt = p.boomT !== null && P.quake ? 9 * P.blast * Math.exp(-p.boomT / 0.22) : 0;
+    p.canvas.style.transform = jolt > 0.2
+      ? `translate(${((Math.random() - 0.5) * 2 * jolt).toFixed(1)}px, ${((Math.random() - 0.5) * 2 * jolt).toFixed(1)}px) scale(${(1 + Math.min(jolt, 12) / 200).toFixed(3)})`
+      : "";
+    drawSpark(p);
+  }
+  requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
