@@ -118,6 +118,16 @@ $toc-active-border: $oxblood;
   font-display: swap;
   unicode-range: $latin-range;
 }
+// Cormorant Garamond letters the landing name over the cells background; nothing
+// else asks for it, so no other visit downloads it.
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/assets/fonts/CormorantGaramond-italic-latin.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: $latin-range;
+}
 @font-face {
   font-family: "JetBrains Mono";
   src: url("/assets/fonts/JetBrainsMono-normal-latin.woff2") format("woff2");
@@ -603,8 +613,19 @@ body.landing {
     font-size: 92px; // user units of the 1000-wide viewBox
     font-optical-sizing: none;
     font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
-    letter-spacing: 0.36em;
+    // assets/swell.js lets the spacing drift either side of --track.
+    --track: 0.36em;
+    letter-spacing: var(--track);
     fill: $ink;
+  }
+
+  // Over the cells the name takes its own face, a lighter, narrower italic.
+  @at-root html[data-backdrop="cells"] & .chart-name {
+    font-family: "Cormorant Garamond", $serif;
+    font-weight: 300;
+    font-size: 104px;
+    font-variation-settings: normal;
+    --track: 0.3em;
   }
 
   .chart-anchorage {
