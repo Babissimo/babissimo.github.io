@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-73b0ff3878a4e6fc3716dc69a6aaefa3.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-10d17c3c921cf1809655674803db6ce0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-bf8389235c9fef67b2dd1eb5abdc2de7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-10d17c3c921cf1809655674803db6ce0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-77aaa858f83672b59e22494802db9ee6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-fea526805d34201ecea4beec7f089148.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-77aaa858f83672b59e22494802db9ee6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,15 +79,18 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <link rel="alternate" type="application/rss+xml" title="Babissimo" href="https://babissimo.net/blog/index.xml">
+<script src="./assets/backdrops/backdrop.js"></script>
 <script src="./assets/swell.js" defer=""></script>
 
 
 <meta property="og:title" content="Babissimo">
 <meta property="og:description" content="A blog on this and that by someone or other">
+<meta property="og:image" content="https://babissimo.net/assets/landing/sea-poster.webp">
 <meta property="og:site_name" content="Babissimo">
+<meta property="og:image:alt" content="">
 </head>
 
-<body class="nav-fixed landing filmed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed landing quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -313,29 +316,8 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="sea" aria-hidden="true">
-  <video autoplay="" muted="" loop="" playsinline="" disablepictureinpicture="" disableremoteplayback="" poster="/assets/landing/sea-poster.webp">
-    <source src="./assets/landing/sea.mp4" type="video/mp4">
-  </video>
-</div>
-<script>
-  // Under prefers-reduced-motion the sea holds still on its first frame, which
-  // is the poster. This runs before the clip starts loading, so dropping
-  // autoplay and preload here keeps it from downloading at all.
-  (() => {
-    const video = document.querySelector(".sea video");
-    const still = matchMedia("(prefers-reduced-motion: reduce)");
-    if (still.matches) {
-      video.autoplay = false;
-      video.preload = "none";
-    }
-    still.addEventListener("change", () => {
-      if (!still.matches) return video.play().catch(() => {});
-      video.pause();
-      video.currentTime = 0;
-    });
-  })();
-</script>
+<div class="backdrop" aria-hidden="true"></div>
+<noscript><div class="backdrop" aria-hidden="true"><img src="./assets/landing/sea-poster.webp" alt=""></div></noscript>
 <div class="landing">
 <p><span class="landing-stage"></span></p>
 <h1 class="chart-mark">
