@@ -483,6 +483,15 @@ body.post main.content::after {
 // foot of the page; all the air above it is `.landing-stage`.
 // ---------------------------------------------------------------------------
 body.landing {
+  // The palette as the backgrounds' scripts read it, compiled per theme.
+  --paper: #{$paper};
+  --rule: #{$rule};
+  --ink: #{$ink};
+  --oxblood: #{$oxblood};
+  --buoy-green: #{$buoy-green};
+  --buoy-ochre: #{$buoy-ochre};
+  --buoy-blue: #{$buoy-blue};
+
   main.content { max-width: none; padding-inline: clamp(1.2rem, 5vw, 4rem); }
 
   #title-block-header,
@@ -523,8 +532,37 @@ body.landing {
     background: linear-gradient(rgba($paper, 0.35), rgba($paper, 0.72) 75%);
   }
 
+  // The cells canvas fills .backdrop; the lines canvas lies over the chart, so
+  // the cells' gaps run across the name. assets/backdrops/cells.js draws both.
+  .backdrop .cells,
+  .cells-lines {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cells-lines {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  // A press and hold charges the cells, and must not turn into a pan, a text
+  // selection or a callout. The navbar and footer still scroll the page where
+  // a phone needs it.
+  @at-root html[data-backdrop="cells"] & main.content {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
   &:has(.backdrop) {
     // Navbar and footer frost over the background rather than banding it.
+    // The footer stays above the cells' lines canvas.
+    .nav-footer { position: relative; z-index: 2; }
+
     .navbar,
     .nav-footer {
       background-color: rgba($paper, 0.6);
