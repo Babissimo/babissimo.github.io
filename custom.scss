@@ -502,26 +502,29 @@ body.landing {
     min-height: 2rem;
   }
 
-  // The filmed sea behind the chart, held to the viewport beneath everything.
-  // The paper wash thickens towards the foot, where the lettering sits.
-  .sea {
+  // The background behind the chart, held to the viewport beneath everything.
+  // assets/backdrops/backdrop.js picks it and names it in <html data-backdrop>.
+  .backdrop {
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
 
-    video { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(rgba($paper, 0.35), rgba($paper, 0.72) 75%);
-    }
+    video,
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
   }
 
-  &.filmed {
-    // Navbar and footer frost over the sea rather than banding it.
+  // Over the sea (and its still, without script) a paper wash thickens
+  // towards the foot, where the lettering sits. The cells carry no wash.
+  @at-root html:not([data-backdrop="cells"]) & .backdrop:not(:empty)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba($paper, 0.35), rgba($paper, 0.72) 75%);
+  }
+
+  &:has(.backdrop) {
+    // Navbar and footer frost over the background rather than banding it.
     .navbar,
     .nav-footer {
       background-color: rgba($paper, 0.6);
