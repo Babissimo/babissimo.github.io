@@ -7,6 +7,8 @@ categories:
   - web
   - personal
 image: cornish-beach.jpg
+tags:
+  - writing
 ---
 Writing online is something I've fancied having a crack at for a long old while. I've found the motivation now, thanks to reading Sourish's [blog post](https://sourish.com/why) about why he made a site. Something between the chill nature of his post and the meta matter of George Orwell's [Why I Write](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/why-i-write/) seemed a natural place to start.
 
