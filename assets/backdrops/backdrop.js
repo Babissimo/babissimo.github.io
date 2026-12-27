@@ -4,7 +4,7 @@
 // is ready, and only the chosen one fetches anything.
 (() => {
   const root = document.documentElement;
-  const known = ["sea", "cells"];
+  const known = ["sea", "cells", "lissajous"];
   // Storage can be refused (private windows, blocked cookies); the draw then
   // just has no memory.
   const recall = () => { try { return localStorage.getItem("backdrop"); } catch { return null; } };
@@ -19,7 +19,7 @@
     history.replaceState(history.state, "", url);
   }
 
-  // The cells need WebGL2; without it they never enter the draw. Whatever showed
+  // The cells and the Lissajous need WebGL2; without it they never enter the draw. Whatever showed
   // last sits this one out, so every load changes the background.
   const offered = "WebGL2RenderingContext" in window ? known : ["sea"];
   const fresh = offered.filter((name) => name !== recall());
@@ -60,11 +60,12 @@
   const mount = () => {
     const el = document.querySelector(".backdrop");
     if (!el) return;
-    if (root.dataset.backdrop !== "cells") return sea(el);
-    // Any failure to start the cells, from the fetch to the GL context,
-    // falls back to the sea.
-    import("/assets/backdrops/cells.js")
-      .then((cells) => { cells.mount(el); remember("cells"); })
+    const name = root.dataset.backdrop;
+    if (name === "sea") return sea(el);
+    // Any failure to start another background, from the fetch to the GL
+    // context, falls back to the sea.
+    import(`/assets/backdrops/${name}.js`)
+      .then((background) => { background.mount(el); remember(name); })
       .catch(() => { el.replaceChildren(); sea(el); });
   };
 
