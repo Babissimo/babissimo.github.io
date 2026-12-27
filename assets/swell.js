@@ -60,25 +60,26 @@
     raf = requestAnimationFrame(frame);
   };
 
-  // Over the cells the name is lettered level and holds still: no water to swell.
+  // Only the sea swells. Over the cells the name is lettered level and holds still, and
+  // the Lissajous letters its own.
   const level = () => {
     arc.setAttribute("d", "M 40 292 L 960 292");
     lettering.setAttribute("startOffset", "50%");
     name.style.letterSpacing = "";
     anchorage.setAttribute("transform", "translate(884 122) scale(0.95)");
   };
-  const onCells = () => document.documentElement.dataset.backdrop === "cells";
+  const dry = () => ["cells", "lissajous"].includes(document.documentElement.dataset.backdrop);
 
   const sync = () => {
     cancelAnimationFrame(raf);
     last = null;
-    if (onCells()) { level(); return; }
+    if (dry()) { level(); return; }
     if (still.matches) { t = 0; draw(0); return; }
     if (onScreen) raf = requestAnimationFrame(frame);
   };
 
   still.addEventListener("change", sync);
-  // The cells hand over to the sea if they cannot start.
+  // The others hand over to the sea if they cannot start.
   new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-backdrop"] });
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;

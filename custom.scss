@@ -128,6 +128,16 @@ $toc-active-border: $oxblood;
   font-display: swap;
   unicode-range: $latin-range;
 }
+// Jacquarda Bastarda 9 letters the name over the Lissajous background, whose script
+// asks for it.
+@font-face {
+  font-family: "Jacquarda Bastarda 9";
+  src: url("/assets/fonts/JacquardaBastarda9-normal-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: $latin-range;
+}
 @font-face {
   font-family: "JetBrains Mono";
   src: url("/assets/fonts/JetBrainsMono-normal-latin.woff2") format("woff2");
@@ -534,8 +544,8 @@ body.landing {
   }
 
   // Over the sea (and its still, without script) a paper wash thickens
-  // towards the foot, where the lettering sits. The cells carry no wash.
-  @at-root html:not([data-backdrop="cells"]) & .backdrop:not(:empty)::after {
+  // towards the foot, where the lettering sits. The others carry no wash.
+  @at-root html:not([data-backdrop="cells"], [data-backdrop="lissajous"]) & .backdrop:not(:empty)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -545,6 +555,7 @@ body.landing {
   // The cells canvas fills .backdrop; the lines canvas lies over the chart, so
   // the cells' gaps run across the name. assets/backdrops/cells.js draws both.
   .backdrop .cells,
+  .backdrop .lissajous,
   .cells-lines {
     display: block;
     width: 100%;
@@ -627,6 +638,10 @@ body.landing {
     font-variation-settings: normal;
     --track: 0.3em;
   }
+
+  // The Lissajous background letters the name and anchor itself, under its lens. The
+  // chart stays for its room on the page and its label.
+  @at-root html[data-backdrop="lissajous"] & h1.chart-mark svg { opacity: 0; }
 
   .chart-anchorage {
     fill: none;
